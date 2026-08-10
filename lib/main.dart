@@ -26,6 +26,9 @@ Future<void> main(List<String> arguments) async {
     titleBarStyle: TitleBarStyle.normal,
   );
   await windowManager.waitUntilReadyToShow(options, () async {
+    await windowManager.setBrightness(Brightness.dark);
+    await windowManager.setFullScreen(false);
+    await windowManager.setMaximizable(false);
     await windowManager.show();
     await windowManager.focus();
   });
@@ -63,11 +66,16 @@ class OrganizerManagerApp extends StatelessWidget {
         inputDecorationTheme: const InputDecorationTheme(
           filled: true,
           fillColor: _background,
-          border: OutlineInputBorder(borderSide: BorderSide(color: _border)),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+            borderSide: BorderSide(color: _border),
+          ),
           enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: _border),
           ),
           focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(12)),
             borderSide: BorderSide(color: Color(0xFF7E7E7E)),
           ),
           contentPadding: EdgeInsets.symmetric(horizontal: 14, vertical: 13),
@@ -337,7 +345,7 @@ class _OrganizerManagerPageState extends State<OrganizerManagerPage>
           builder: (context) => AlertDialog(
             backgroundColor: _surfaceRaised,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(20),
               side: const BorderSide(color: _border),
             ),
             title: Text(title),
@@ -412,16 +420,10 @@ class _OrganizerManagerPageState extends State<OrganizerManagerPage>
                           ),
                         ),
                         const SizedBox(width: 10),
-                        IconButton.filledTonal(
-                          tooltip: 'Browse',
+                        FilledButton.tonalIcon(
                           onPressed: _busy ? null : _browse,
                           icon: const Icon(Icons.folder_open_rounded),
-                        ),
-                        const SizedBox(width: 6),
-                        IconButton.filledTonal(
-                          tooltip: 'Check',
-                          onPressed: _busy ? null : _inspectAndCheck,
-                          icon: const Icon(Icons.refresh_rounded),
+                          label: const Text('Browse'),
                         ),
                       ],
                     ),
@@ -578,54 +580,30 @@ class _BrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Container(
-          width: 62,
-          height: 62,
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: _surface,
-            border: Border.all(color: _border),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: SvgPicture.asset('assets/Logo_background.svg'),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 278,
-                height: 46,
-                child: SvgPicture.asset(
-                  'assets/Logo.svg',
-                  alignment: Alignment.centerLeft,
-                ),
-              ),
-              Text(
-                family ?? 'Prism family installer & updater',
-                style: const TextStyle(color: _muted, fontSize: 12),
-              ),
-            ],
+        SizedBox(
+          width: 154,
+          height: 72,
+          child: SvgPicture.asset(
+            'assets/Logo.svg',
+            alignment: Alignment.centerLeft,
           ),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: _surfaceRaised,
-            border: Border.all(color: _border),
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: const Text(
-            'TRUE DARK',
-            style: TextStyle(
-              fontSize: 10,
-              letterSpacing: 1.2,
-              color: Color(0xFFB8B8B8),
-              fontWeight: FontWeight.w700,
+        const SizedBox(width: 20),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Organizer Patcher',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
             ),
-          ),
+            const SizedBox(height: 5),
+            Text(
+              family ?? 'Prism family installer & updater',
+              style: const TextStyle(color: _muted, fontSize: 12),
+            ),
+          ],
         ),
+        const Spacer(),
       ],
     );
   }
@@ -641,7 +619,7 @@ class _Panel extends StatelessWidget {
     decoration: BoxDecoration(
       color: _surface,
       border: Border.all(color: _border),
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(20),
     ),
     child: child,
   );
@@ -663,7 +641,7 @@ class _VersionTile extends StatelessWidget {
     decoration: BoxDecoration(
       color: _background,
       border: Border.all(color: _border),
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(14),
     ),
     child: Row(
       children: [
@@ -719,7 +697,7 @@ class _ActionButton extends StatelessWidget {
       disabledBackgroundColor: const Color(0xFF101010),
       disabledForegroundColor: const Color(0xFF555555),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: BorderRadius.circular(16),
         side: const BorderSide(color: _border),
       ),
     ),

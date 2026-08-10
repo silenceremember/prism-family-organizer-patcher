@@ -1,5 +1,6 @@
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
+#include <dwmapi.h>
 #include <windows.h>
 
 #include "flutter_window.h"
@@ -30,6 +31,18 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   if (!window.Create(L"organizer_patch_manager", origin, size)) {
     return EXIT_FAILURE;
   }
+  const BOOL dark_mode = TRUE;
+  const COLORREF caption_color = RGB(11, 11, 11);
+  const COLORREF border_color = RGB(43, 43, 43);
+  const COLORREF text_color = RGB(242, 242, 242);
+  ::DwmSetWindowAttribute(window.GetHandle(), DWMWA_USE_IMMERSIVE_DARK_MODE,
+                          &dark_mode, sizeof(dark_mode));
+  ::DwmSetWindowAttribute(window.GetHandle(), DWMWA_CAPTION_COLOR,
+                          &caption_color, sizeof(caption_color));
+  ::DwmSetWindowAttribute(window.GetHandle(), DWMWA_BORDER_COLOR,
+                          &border_color, sizeof(border_color));
+  ::DwmSetWindowAttribute(window.GetHandle(), DWMWA_TEXT_COLOR, &text_color,
+                          sizeof(text_color));
   window.SetQuitOnClose(true);
 
   ::MSG msg;
