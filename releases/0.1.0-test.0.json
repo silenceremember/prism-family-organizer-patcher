@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "version": "0.1.0-test.0",
+  "channel": "prerelease",
+  "assets": [
+    {
+      "name": "prism-family-organizer-patcher-windows-x64.zip",
+      "size": 11944226,
+      "sha256": "5ecdd87ac0108b902a5bbb4a0c19a4a21f61652930a7ca44414858413a6b0349"
+    }
+  ]
+}
